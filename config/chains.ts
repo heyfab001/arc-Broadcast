@@ -18,18 +18,18 @@ export const arcTestnetChain = defineChain({
   },
   rpcUrls: {
     default: {
-      http: ["https://rpc.testnet.arc.network"],
-      webSocket: ["wss://rpc.testnet.arc.network"],
+      http: ["https://rpc.testnet.arc.io", "https://5042002.rpc.thirdweb.com", "https://rpc.solidrpc.io/public/evm/5042002"],
+      webSocket: ["wss://rpc.testnet.arc.io"],
     },
     public: {
-      http: ["https://rpc.testnet.arc.network"],
-      webSocket: ["wss://rpc.testnet.arc.network"],
+      http: ["https://rpc.testnet.arc.io", "https://5042002.rpc.thirdweb.com", "https://rpc.solidrpc.io/public/evm/5042002"],
+      webSocket: ["wss://rpc.testnet.arc.io"],
     },
   },
   blockExplorers: {
     default: {
       name: "ArcScan",
-      url: "https://testnet.arcscan.app",
+      url: "https://explorer.testnet.arc.io",
     },
   },
   contracts: {
@@ -50,9 +50,9 @@ export const ARC_TESTNET: NetworkConfig = {
   hexId: ARC_HEX_CHAIN_ID,
   name: "Arc Testnet",
   shortName: "Arc",
-  rpcUrl: "https://rpc.testnet.arc.network",
-  wsRpcUrl: "wss://rpc.testnet.arc.network",
-  explorerUrl: "https://testnet.arcscan.app",
+  rpcUrl: "https://rpc.testnet.arc.io",
+  wsRpcUrl: "wss://rpc.testnet.arc.io",
+  explorerUrl: "https://explorer.testnet.arc.io",
   nativeCurrency: {
     name: "USDC",
     symbol: "USDC",

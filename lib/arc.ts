@@ -12,8 +12,8 @@ export const ARC_TESTNET_ADD_ETHEREUM_CHAIN_PARAMS = {
     symbol: "USDC",
     decimals: 6,
   },
-  rpcUrls: ["https://rpc.testnet.arc.network"],
-  blockExplorerUrls: ["https://testnet.arcscan.app"],
+  rpcUrls: ["https://rpc.testnet.arc.io", "https://5042002.rpc.thirdweb.com"],
+  blockExplorerUrls: ["https://explorer.testnet.arc.io"],
 };
 
 /**

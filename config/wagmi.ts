@@ -9,7 +9,7 @@ export const wagmiConfig = createConfig({
     }),
   ],
   transports: {
-    [arcTestnetChain.id]: http("https://rpc.testnet.arc.network"),
+    [arcTestnetChain.id]: http("https://rpc.testnet.arc.io"),
   },
   ssr: true,
 });

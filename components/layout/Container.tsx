@@ -46,7 +46,7 @@ export function Footer() {
           <span>Chain ID: 5042002</span>
           <span>&bull;</span>
           <a
-            href="https://testnet.arcscan.app"
+            href="https://explorer.testnet.arc.io"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-arc-400 transition-colors"

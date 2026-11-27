@@ -5,7 +5,7 @@ import { CONTRACTS, DEFAULT_USDC_DECIMALS } from "@/config/contracts";
 
 export const publicClient = createPublicClient({
   chain: arcTestnetChain,
-  transport: http("https://rpc.testnet.arc.network"),
+  transport: http(arcTestnetChain.rpcUrls.default.http[0]),
 });
 
 /**
