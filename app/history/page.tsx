@@ -59,7 +59,7 @@ export default function HistoryPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search payments..."
-                className="w-full h-11 bg-white border border-gray-300 rounded-lg pl-10 pr-8 text-base text-gray-900 placeholder:text-base placeholder:text-gray-400 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-2xs transition-colors font-medium"
+                className="w-full h-11 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg pl-10 pr-8 text-base text-gray-900 dark:text-white placeholder:text-base placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-2xs transition-colors font-medium"
               />
               {searchQuery && (
                 <button

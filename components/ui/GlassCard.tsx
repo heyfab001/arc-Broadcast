@@ -12,11 +12,11 @@ export function GlassCard({
   ...props
 }: GlassCardProps) {
   const variantStyles = {
-    default: "bg-white border border-gray-200 shadow-card",
-    subtle: "bg-gray-50 border border-gray-200",
+    default: "bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-800 shadow-card",
+    subtle: "bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800",
     interactive:
-      "bg-white border border-gray-200 hover:border-gray-300 shadow-card hover:shadow-md transition-all duration-150 cursor-pointer",
-    flat: "bg-white border border-gray-200",
+      "bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700 shadow-card hover:shadow-md transition-all duration-150 cursor-pointer",
+    flat: "bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-800",
   };
 
   return (

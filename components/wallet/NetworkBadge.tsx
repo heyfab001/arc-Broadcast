@@ -14,8 +14,8 @@ export function NetworkBadge() {
 
   if (!isConnected) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-[15px] font-medium text-gray-700 select-none">
-        <span className="w-2 h-2 rounded-full bg-gray-400" />
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-[15px] font-medium text-gray-700 dark:text-slate-300 select-none">
+        <span className="w-2 h-2 rounded-full bg-gray-400 dark:bg-slate-500" />
         <span className="hidden sm:inline">Arc Testnet</span>
       </div>
     );
@@ -81,11 +81,11 @@ export function NetworkBadge() {
     <>
       <button
         onClick={() => setIsModalOpen(true)}
-        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-gray-400 text-gray-800 text-[15px] font-semibold transition-colors shadow-2xs"
+        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-800 dark:text-slate-200 text-[15px] font-semibold transition-colors shadow-2xs"
       >
         <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
         <span>Arc Testnet ✓</span>
-        <ChevronDown className="w-4 h-4 text-gray-500" />
+        <ChevronDown className="w-4 h-4 text-gray-500 dark:text-slate-400" />
       </button>
 
       <Modal
@@ -96,15 +96,15 @@ export function NetworkBadge() {
         maxWidth="sm"
       >
         <div className="space-y-2 pt-1">
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 text-[15px]">
+          <div className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/30 text-[15px]">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               <div>
-                <span className="font-semibold text-gray-900 block">{ARC_TESTNET.name}</span>
-                <span className="text-xs text-gray-500 font-mono">Chain ID: {ARC_TESTNET.id}</span>
+                <span className="font-semibold text-gray-900 dark:text-white block">{ARC_TESTNET.name}</span>
+                <span className="text-xs text-gray-500 dark:text-slate-400 font-mono">Chain ID: {ARC_TESTNET.id}</span>
               </div>
             </div>
-            <Check className="w-5 h-5 text-emerald-600" />
+            <Check className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
           </div>
         </div>
       </Modal>

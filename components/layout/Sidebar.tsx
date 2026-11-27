@@ -29,7 +29,7 @@ export function Sidebar() {
   const isSettingsActive = pathname.startsWith("/settings");
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 border-r border-gray-200 bg-white p-5 sticky top-0 h-screen z-30 shrink-0">
+    <aside className="hidden lg:flex flex-col w-64 border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] p-5 sticky top-0 h-screen z-30 shrink-0 transition-colors">
       {/* Brand Header */}
       <Link href="/" prefetch className="px-2 mb-8 block hover:opacity-90 transition-opacity">
         <ArcLogo size="md" withText subtitle="Payments on Arc" />
@@ -52,14 +52,14 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-base transition-colors duration-150",
                 isActive
-                  ? "bg-blue-50 text-blue-600 font-semibold"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50 font-medium"
+                  ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold"
+                  : "text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800/60 font-medium"
               )}
             >
               <Icon
                 className={cn(
                   "w-5 h-5 shrink-0",
-                  isActive ? "text-blue-600" : "text-gray-400"
+                  isActive ? "text-blue-600 dark:text-blue-400" : "text-gray-400 dark:text-slate-500"
                 )}
               />
               <span>{item.name}</span>
@@ -69,35 +69,35 @@ export function Sidebar() {
       </nav>
 
       {/* Creator Credit (Directly Above Settings) */}
-      <div className="px-3.5 py-2.5 my-1 text-sm text-[#111827] font-medium select-none">
+      <div className="px-3.5 py-2.5 my-1 text-sm text-[#111827] dark:text-slate-200 font-medium select-none">
         <a
           href="https://x.com/cd_sh73839"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5"
+          className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center gap-1.5"
         >
           <span>Built by HeyFab</span>
-          <span className="text-gray-400">·</span>
+          <span className="text-gray-400 dark:text-slate-500">·</span>
           <span className="text-xs font-mono leading-none">𝕏</span>
         </a>
       </div>
 
       {/* Settings Navigation Link */}
-      <div className="pt-3 mb-3 border-t border-gray-100">
+      <div className="pt-3 mb-3 border-t border-gray-100 dark:border-slate-800">
         <Link
           href="/settings"
           prefetch
           className={cn(
             "flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-base transition-colors duration-150",
             isSettingsActive
-              ? "bg-blue-50 text-blue-600 font-semibold"
-              : "text-gray-600 hover:text-gray-900 hover:bg-gray-50 font-medium"
+              ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold"
+              : "text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-800/60 font-medium"
           )}
         >
           <Settings
             className={cn(
               "w-5 h-5 shrink-0",
-              isSettingsActive ? "text-blue-600" : "text-gray-400"
+              isSettingsActive ? "text-blue-600 dark:text-blue-400" : "text-gray-400 dark:text-slate-500"
             )}
           />
           <span>Settings</span>
@@ -105,19 +105,19 @@ export function Sidebar() {
       </div>
 
       {/* Bottom Wallet Session Indicator */}
-      <div className="pt-3 border-t border-gray-100">
+      <div className="pt-3 border-t border-gray-100 dark:border-slate-800">
         {isConnected ? (
-          <div className="p-3 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between text-[15px]">
+          <div className="p-3 rounded-lg bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 flex items-center justify-between text-[15px]">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-md bg-white border border-gray-200 shadow-2xs flex items-center justify-center text-gray-700">
+              <div className="w-7 h-7 rounded-md bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-2xs flex items-center justify-center text-gray-700 dark:text-slate-300">
                 <Wallet className="w-4 h-4" />
               </div>
-              <span className="font-mono text-gray-900 text-sm font-semibold">{shortAddress}</span>
+              <span className="font-mono text-gray-900 dark:text-slate-100 text-sm font-semibold">{shortAddress}</span>
             </div>
-            <span className="font-mono text-sm font-semibold text-gray-700">{balanceUSDC} USDC</span>
+            <span className="font-mono text-sm font-semibold text-gray-700 dark:text-slate-300">{balanceUSDC} USDC</span>
           </div>
         ) : (
-          <div className="text-sm text-gray-500 px-1 font-mono">
+          <div className="text-sm text-gray-500 dark:text-slate-500 px-1 font-mono">
             Arc Testnet (5042002)
           </div>
         )}

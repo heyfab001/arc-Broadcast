@@ -36,13 +36,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         "bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-2xs active:scale-[0.99]",
       secondary:
-        "bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 font-semibold shadow-2xs active:scale-[0.99]",
+        "bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-900 dark:text-white border border-gray-300 dark:border-slate-700 font-semibold shadow-2xs active:scale-[0.99]",
       outline:
-        "bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 font-semibold active:scale-[0.99]",
+        "bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 border border-gray-300 dark:border-slate-700 font-semibold active:scale-[0.99]",
       ghost:
-        "bg-transparent text-gray-700 hover:text-gray-900 hover:bg-gray-100 font-semibold active:scale-[0.99]",
+        "bg-transparent text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 font-semibold active:scale-[0.99]",
       danger:
-        "bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold active:scale-[0.99]",
+        "bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800 font-semibold active:scale-[0.99]",
     };
 
     return (

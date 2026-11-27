@@ -76,16 +76,16 @@ export function WalletButton() {
     <>
       <button
         onClick={() => setIsDetailsModalOpen(true)}
-        className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white border border-gray-300 hover:border-gray-400 text-gray-900 transition-colors shadow-2xs group"
+        className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-900 dark:text-slate-100 transition-colors shadow-2xs group"
       >
-        <span className="font-mono text-base font-semibold text-gray-900 hidden sm:inline">
+        <span className="font-mono text-base font-semibold text-gray-900 dark:text-white hidden sm:inline">
           {isBalanceError ? "-" : `${balanceUSDC} USDC`}
         </span>
-        <span className="hidden sm:inline text-gray-300">|</span>
-        <span className="font-mono text-[15px] text-gray-700 font-medium">
+        <span className="hidden sm:inline text-gray-300 dark:text-slate-600">|</span>
+        <span className="font-mono text-[15px] text-gray-700 dark:text-slate-300 font-medium">
           {shortAddress}
         </span>
-        <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-gray-900" />
+        <ChevronDown className="w-4 h-4 text-gray-500 dark:text-slate-400 group-hover:text-gray-900 dark:group-hover:text-white" />
       </button>
 
       {/* Wallet Details Modal */}
@@ -98,18 +98,18 @@ export function WalletButton() {
       >
         <div className="space-y-4 pt-1 text-base">
           {/* Address Box */}
-          <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+          <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Address</span>
+              <span className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Address</span>
               <button
                 onClick={handleCopy}
-                className="text-sm font-medium text-blue-600 hover:underline flex items-center gap-1.5"
+                className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <p className="font-mono text-[15px] font-semibold text-gray-900 break-all select-all">
+            <p className="font-mono text-[15px] font-semibold text-gray-900 dark:text-slate-100 break-all select-all">
               {address}
             </p>
           </div>

@@ -24,7 +24,7 @@ export function Tabs<T extends string = string>({
   return (
     <div
       className={cn(
-        "flex items-center gap-1 p-1 bg-gray-100 border border-gray-200 rounded-lg overflow-x-auto scrollbar-none",
+        "flex items-center gap-1 p-1 bg-gray-100 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700 rounded-lg overflow-x-auto scrollbar-none",
         className
       )}
     >
@@ -38,8 +38,8 @@ export function Tabs<T extends string = string>({
             className={cn(
               "flex items-center gap-2 px-4 py-2 rounded-md text-[15px] transition-all whitespace-nowrap",
               isActive
-                ? "bg-white text-gray-900 shadow-2xs font-semibold"
-                : "text-gray-600 hover:text-gray-900 hover:bg-white/50 font-medium"
+                ? "bg-white dark:bg-slate-900 text-gray-900 dark:text-white shadow-2xs font-semibold"
+                : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50 font-medium"
             )}
           >
             {tab.icon}

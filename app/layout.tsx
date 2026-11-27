@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Web3Providers } from "@/components/wallet/Providers";
 import { WalletProvider } from "@/hooks/useWallet";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { ToastContainer } from "@/components/ui/Toast";
@@ -30,28 +31,44 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const saved = localStorage.getItem('arc_theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (_) {}
+            `,
+          }}
+        />
       </head>
-      <body className="bg-[#F8FAFC] text-gray-900 flex min-h-screen font-sans antialiased">
-        <Web3Providers>
-          <WalletProvider>
-            {/* Desktop Sidebar */}
-            <Sidebar />
+      <body className="bg-[#F8FAFC] dark:bg-[#0B0F19] text-gray-900 dark:text-slate-100 flex min-h-screen font-sans antialiased">
+        <ThemeProvider>
+          <Web3Providers>
+            <WalletProvider>
+              {/* Desktop Sidebar */}
+              <Sidebar />
 
-            {/* Main Content Area */}
-            <div className="flex-1 flex flex-col min-w-0">
-              <Navbar />
-              <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-5xl w-full mx-auto">
-                {children}
-              </main>
-              <Footer />
-            </div>
+              {/* Main Content Area */}
+              <div className="flex-1 flex flex-col min-w-0">
+                <Navbar />
+                <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-5xl w-full mx-auto">
+                  {children}
+                </main>
+                <Footer />
+              </div>
 
-            <ToastContainer />
-          </WalletProvider>
-        </Web3Providers>
+              <ToastContainer />
+            </WalletProvider>
+          </Web3Providers>
+        </ThemeProvider>
       </body>
     </html>
   );
