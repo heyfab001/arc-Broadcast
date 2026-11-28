@@ -10,7 +10,7 @@ export const ARC_TESTNET_ADD_ETHEREUM_CHAIN_PARAMS = {
   nativeCurrency: {
     name: "USDC",
     symbol: "USDC",
-    decimals: 6,
+    decimals: 18,
   },
   rpcUrls: ["https://rpc.testnet.arc.io", "https://5042002.rpc.thirdweb.com"],
   blockExplorerUrls: ["https://explorer.testnet.arc.io"],
