@@ -37,8 +37,8 @@ Production-quality Web3 payment dApp built on **Arc Testnet** featuring atomic b
 |---|---|
 | **Chain Name** | Arc Testnet |
 | **Chain ID** | `5042002` (`0x4CF4B2`) |
-| **RPC Endpoint** | `https://rpc.testnet.arc.network` |
-| **WebSocket RPC** | `wss://rpc.testnet.arc.network` |
+| **RPC Endpoint** | `https://rpc.testnet.arc.io` |
+| **WebSocket RPC** | `wss://rpc.testnet.arc.io` |
 | **Native Gas Token** | USDC (18 decimals in EVM format) |
 | **Official USDC ERC-20** | `0x3600000000000000000000000000000000000000` (6 decimals) |
 | **Block Explorer** | [https://testnet.arcscan.app](https://testnet.arcscan.app) |

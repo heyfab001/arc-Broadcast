@@ -6,6 +6,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { ARC_TESTNET } from "@/config/chains";
 import { CONTRACTS } from "@/config/contracts";
+import { promptUpdateArcNetworkInWallet } from "@/lib/arc";
 import { useArcWallet } from "@/hooks/useArcWallet";
 import { showToast } from "@/hooks/useToast";
 import {
@@ -93,6 +94,32 @@ export default function SettingsPage() {
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
+            </div>
+
+            <div className="pt-2 border-t border-gray-200/70 dark:border-slate-800">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={async () => {
+                  const success = await promptUpdateArcNetworkInWallet();
+                  if (success) {
+                    showToast({
+                      title: "Network Updated",
+                      message: "Arc Testnet RPC synchronized in wallet.",
+                      type: "success",
+                    });
+                  } else {
+                    showToast({
+                      title: "Update Cancelled",
+                      message: "Wallet network update was cancelled or unsupported.",
+                      type: "warning",
+                    });
+                  }
+                }}
+                className="w-full text-xs sm:text-sm font-semibold h-9"
+              >
+                Sync Arc RPC in Wallet
+              </Button>
             </div>
           </div>
         </GlassCard>

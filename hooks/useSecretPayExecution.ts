@@ -8,7 +8,7 @@ import { TRANSACTIONS_FROZEN, TRANSACTIONS_FROZEN_MESSAGE } from "@/config/const
 import { ARC_TESTNET_CHAIN } from "@/config/chains";
 import { ArcSecretPaymentAbi } from "@/contracts/abis/ArcSecretPaymentAbi";
 import { Erc20Abi } from "@/contracts/abis/ArcBatchPaymentAbi";
-import { normalizeChainId } from "@/lib/arc";
+import { normalizeChainId, parseWalletErrorMessage } from "@/lib/arc";
 import {
   generateSecureSecret,
   generateClaimId,
@@ -209,7 +209,7 @@ export function useSecretPayExecution() {
           setErrorMessage("Transaction was cancelled in your wallet.");
         } else {
           setStep("ERROR");
-          setErrorMessage(rawMsg);
+          setErrorMessage(parseWalletErrorMessage(err));
         }
       }
     },

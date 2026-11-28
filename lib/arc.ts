@@ -72,7 +72,7 @@ export function parseArcUsdc(amount: string): bigint {
  * User-friendly error message parser for Web3/EVM wallet interactions
  */
 export function parseWalletErrorMessage(error: unknown): string {
-  if (!error) return "Couldn't switch networks. Please try again.";
+  if (!error) return "Transaction failed. Please try again.";
 
   const errStr = typeof error === "object" && error !== null ? JSON.stringify(error) : String(error);
   const errMsg =
@@ -88,12 +88,27 @@ export function parseWalletErrorMessage(error: unknown): string {
     errMsg.includes("rejected the request") ||
     errMsg.toLowerCase().includes("user rejected")
   ) {
-    return "Network switch cancelled.";
+    return "Transaction cancelled in wallet.";
+  }
+
+  // Outdated or failed RPC endpoint
+  if (
+    errMsg.includes("Failed to fetch") ||
+    errMsg.includes("arc.network") ||
+    errMsg.includes("HTTP request failed") ||
+    errMsg.includes("eth_getTransactionCount")
+  ) {
+    return "Wallet RPC Connection Error. Your wallet may have an outdated Arc Testnet RPC. Please update your wallet RPC to https://rpc.testnet.arc.io and refresh.";
   }
 
   // Chain not added (EIP-1193 4902)
   if (errMsg.includes("4902") || errMsg.includes("Unrecognized chain") || errMsg.includes("chain not added")) {
-    return "Couldn't add Arc Testnet. Please add it manually in your wallet.";
+    return "Arc Testnet not found in wallet. Please add Arc Testnet.";
+  }
+
+  // Insufficient funds
+  if (errMsg.includes("insufficient funds") || errMsg.includes("exceeds balance")) {
+    return "Insufficient USDC balance or gas on Arc Testnet.";
   }
 
   // Connector not found
@@ -101,5 +116,24 @@ export function parseWalletErrorMessage(error: unknown): string {
     return "No compatible wallet detected.";
   }
 
-  return "Couldn't switch networks. Please try again.";
+  return (error as { shortMessage?: string })?.shortMessage || (error as Error)?.message || "Transaction failed. Please try again.";
+}
+
+/**
+ * Prompt wallet to update / add Arc Testnet with latest active RPC endpoint
+ */
+export async function promptUpdateArcNetworkInWallet(): Promise<boolean> {
+  if (typeof window === "undefined" || !(window as any).ethereum) {
+    return false;
+  }
+  try {
+    await (window as any).ethereum.request({
+      method: "wallet_addEthereumChain",
+      params: [ARC_TESTNET_ADD_ETHEREUM_CHAIN_PARAMS],
+    });
+    return true;
+  } catch (err) {
+    console.warn("[Arc Network] Could not update chain in wallet:", err);
+    return false;
+  }
 }

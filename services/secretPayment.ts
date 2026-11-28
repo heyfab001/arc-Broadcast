@@ -7,6 +7,7 @@
 import {
   createPublicClient,
   http,
+  fallback,
   keccak256,
   bytesToHex,
   hexToBytes,
@@ -36,7 +37,11 @@ export interface OnChainClaim {
 
 export const secretPublicClient = createPublicClient({
   chain: ARC_TESTNET_CHAIN,
-  transport: http(ARC_TESTNET_CHAIN.rpcUrls.default.http[0]),
+  transport: fallback([
+    http("https://rpc.testnet.arc.io", { retryCount: 2 }),
+    http("https://5042002.rpc.thirdweb.com", { retryCount: 2 }),
+    http("https://rpc.solidrpc.io/public/evm/5042002", { retryCount: 2 }),
+  ]),
 });
 
 /**

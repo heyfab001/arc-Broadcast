@@ -1,4 +1,4 @@
-import { http, createConfig, injected } from "wagmi";
+import { http, fallback, createConfig, injected } from "wagmi";
 import { arcTestnetChain } from "./chains";
 
 export const wagmiConfig = createConfig({
@@ -9,7 +9,11 @@ export const wagmiConfig = createConfig({
     }),
   ],
   transports: {
-    [arcTestnetChain.id]: http("https://rpc.testnet.arc.io"),
+    [arcTestnetChain.id]: fallback([
+      http("https://rpc.testnet.arc.io", { retryCount: 2 }),
+      http("https://5042002.rpc.thirdweb.com", { retryCount: 2 }),
+      http("https://rpc.solidrpc.io/public/evm/5042002", { retryCount: 2 }),
+    ]),
   },
   ssr: true,
 });

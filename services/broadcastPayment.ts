@@ -1,11 +1,15 @@
-import { createPublicClient, http, formatUnits, parseUnits, isAddress } from "viem";
+import { createPublicClient, http, fallback, formatUnits, parseUnits, isAddress } from "viem";
 import { arcTestnetChain } from "@/config/chains";
 import { ERC20_ABI } from "@/contracts/abis/ArcBatchPaymentAbi";
 import { CONTRACTS, DEFAULT_USDC_DECIMALS } from "@/config/contracts";
 
 export const publicClient = createPublicClient({
   chain: arcTestnetChain,
-  transport: http(arcTestnetChain.rpcUrls.default.http[0]),
+  transport: fallback([
+    http("https://rpc.testnet.arc.io", { retryCount: 2 }),
+    http("https://5042002.rpc.thirdweb.com", { retryCount: 2 }),
+    http("https://rpc.solidrpc.io/public/evm/5042002", { retryCount: 2 }),
+  ]),
 });
 
 /**

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useAccount } from "wagmi";
 import { Transaction } from "@/types/payment";
 import { ARC_TESTNET_CHAIN } from "@/config/chains";
+import { normalizeChainId } from "@/lib/arc";
 import { fetchUserOnChainHistory, getCachedUserHistory } from "@/services/paymentHistory";
 
 export type HistoryTab = "all" | "broadcast" | "secret_pay" | "claim";
@@ -27,7 +28,8 @@ export function usePaymentHistory({ autoFetch = true }: UsePaymentHistoryOptions
   const [isBatchDeployed, setIsBatchDeployed] = useState(true);
   const [isSecretDeployed, setIsSecretDeployed] = useState(true);
 
-  const isWrongNetwork = Boolean(isConnected && chainId !== ARC_TESTNET_CHAIN.id);
+  const normalizedChain = normalizeChainId(chainId);
+  const isWrongNetwork = Boolean(isConnected && normalizedChain !== null && normalizedChain !== ARC_TESTNET_CHAIN.id);
   const isFetchingRef = useRef(false);
 
   const loadHistory = useCallback(
