@@ -67,7 +67,7 @@ export function useArcWallet() {
   const balanceRaw = balanceData?.value ?? BigInt(0);
 
   const connectWallet = useCallback(
-    async (targetConnector?: Connector) => {
+    async (targetConnector?: Connector): Promise<boolean> => {
       const conn = targetConnector || connectors[0];
       if (!conn) {
         showToast({
@@ -75,18 +75,46 @@ export function useArcWallet() {
           message: "Please install an EVM wallet extension like MetaMask or Rabby.",
           type: "warning",
         });
-        return;
+        return false;
       }
 
       try {
-        await connectAsync({ connector: conn });
-      } catch (err: unknown) {
-        const friendly = parseWalletErrorMessage(err);
+        // 20-second timeout safeguard to prevent hanging connection states
+        const connectPromise = connectAsync({ connector: conn });
+        const timeoutPromise = new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Connection request timed out. Please check your wallet extension.")), 20000)
+        );
+
+        await Promise.race([connectPromise, timeoutPromise]);
         showToast({
-          title: "Connection failed",
-          message: friendly,
-          type: "error",
+          title: "Wallet Connected",
+          message: `Connected to ${conn.name || "wallet"}.`,
+          type: "success",
         });
+        return true;
+      } catch (err: unknown) {
+        const rawMsg = (err as Error)?.message || "";
+        const isUserRejected =
+          rawMsg.includes("rejected") ||
+          rawMsg.includes("denied") ||
+          rawMsg.includes("User rejected") ||
+          rawMsg.includes("User denied");
+
+        if (isUserRejected) {
+          showToast({
+            title: "Connection Cancelled",
+            message: "Wallet connection was cancelled.",
+            type: "warning",
+          });
+        } else {
+          const friendly = parseWalletErrorMessage(err);
+          showToast({
+            title: "Connection Failed",
+            message: friendly,
+            type: "error",
+          });
+        }
+        return false;
       }
     },
     [connectAsync, connectors]
