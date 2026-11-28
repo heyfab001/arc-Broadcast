@@ -14,7 +14,10 @@ import {
   ExternalLink,
   LogOut,
   Check,
+  RefreshCw,
 } from "lucide-react";
+import { promptUpdateArcNetworkInWallet } from "@/lib/arc";
+import { cn } from "@/lib/utils";
 
 export function WalletButton() {
   const {
@@ -23,6 +26,8 @@ export function WalletButton() {
     address,
     balanceUSDC,
     isBalanceError,
+    isBalanceLoading,
+    refetchBalance,
     disconnectWallet,
   } = useArcWallet();
 
@@ -116,7 +121,17 @@ export function WalletButton() {
 
           {/* Balance Box */}
           <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">USDC Balance</span>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">USDC Balance</span>
+              <button
+                type="button"
+                onClick={() => refetchBalance()}
+                title="Refresh balance"
+                className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-200 dark:hover:bg-slate-800 transition-colors"
+              >
+                <RefreshCw className={cn("w-3.5 h-3.5", isBalanceLoading && "animate-spin text-blue-600 dark:text-blue-400")} />
+              </button>
+            </div>
             <span className="font-mono font-bold text-gray-900 dark:text-white text-lg">
               {balanceUSDC} USDC
             </span>
@@ -124,6 +139,29 @@ export function WalletButton() {
 
           {/* Actions */}
           <div className="space-y-2 pt-1">
+            <button
+              type="button"
+              onClick={async () => {
+                const ok = await promptUpdateArcNetworkInWallet();
+                if (ok) {
+                  showToast({
+                    title: "Network Updated",
+                    message: "Arc Testnet RPC synchronized in wallet.",
+                    type: "success",
+                  });
+                }
+              }}
+              className="w-full flex items-center justify-between p-3 rounded-lg border border-blue-200 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/30 hover:bg-blue-100/60 dark:hover:bg-blue-900/50 text-[15px] font-medium text-blue-700 dark:text-blue-300 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                Sync Arc RPC in Wallet
+              </span>
+              <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold px-2 py-0.5 rounded bg-blue-100/60 dark:bg-blue-900/60">
+                Fix RPC
+              </span>
+            </button>
+
             <a
               href={explorerUrl}
               target="_blank"
