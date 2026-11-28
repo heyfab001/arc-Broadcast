@@ -115,9 +115,9 @@ export function WalletButton() {
           </div>
 
           {/* Balance Box */}
-          <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">USDC Balance</span>
-            <span className="font-mono font-bold text-gray-900 text-lg">
+          <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 flex items-center justify-between">
+            <span className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">USDC Balance</span>
+            <span className="font-mono font-bold text-gray-900 dark:text-white text-lg">
               {balanceUSDC} USDC
             </span>
           </div>
@@ -128,13 +128,13 @@ export function WalletButton() {
               href={explorerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 text-[15px] font-medium text-gray-700 transition-colors"
+              className="flex items-center justify-between p-3 rounded-lg border border-gray-200 dark:border-slate-800 hover:bg-gray-50 dark:hover:bg-slate-800 text-[15px] font-medium text-gray-700 dark:text-slate-300 transition-colors"
             >
               <span className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-gray-500" />
+                <ExternalLink className="w-4 h-4 text-gray-500 dark:text-slate-400" />
                 View on ArcScan
               </span>
-              <span className="text-gray-400 font-mono text-xs">↗</span>
+              <span className="text-gray-400 dark:text-slate-500 font-mono text-xs">↗</span>
             </a>
 
             <button
@@ -142,7 +142,7 @@ export function WalletButton() {
                 disconnectWallet();
                 setIsDetailsModalOpen(false);
               }}
-              className="w-full flex items-center justify-between p-3 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100/80 text-[15px] font-semibold text-red-700 transition-colors"
+              className="w-full flex items-center justify-between p-3 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 hover:bg-red-100/80 dark:hover:bg-red-900/60 text-[15px] font-semibold text-red-700 dark:text-red-400 transition-colors"
             >
               <span className="flex items-center gap-2">
                 <LogOut className="w-4 h-4" />

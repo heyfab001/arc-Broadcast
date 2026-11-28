@@ -39,35 +39,35 @@ export function BroadcastPreviewModal({
     >
       <div className="space-y-5 pt-1 text-base">
         {/* Breakdown Card */}
-        <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+        <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3">
           <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium">Total amount</span>
-            <span className="font-mono font-bold text-gray-900 text-xl">
+            <span className="text-gray-600 dark:text-slate-400 font-medium">Total amount</span>
+            <span className="font-mono font-bold text-gray-900 dark:text-white text-xl">
               {formatAmount(validation.totalAmount)} {token.symbol}
             </span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium">Recipients</span>
-            <span className="font-mono font-semibold text-gray-900 text-base">{validation.recipientCount}</span>
+            <span className="text-gray-600 dark:text-slate-400 font-medium">Recipients</span>
+            <span className="font-mono font-semibold text-gray-900 dark:text-white text-base">{validation.recipientCount}</span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-gray-600 font-medium">Network</span>
-            <span className="text-gray-900 font-semibold text-base">{ARC_TESTNET.name}</span>
+            <span className="text-gray-600 dark:text-slate-400 font-medium">Network</span>
+            <span className="text-gray-900 dark:text-white font-semibold text-base">{ARC_TESTNET.name}</span>
           </div>
         </div>
 
         {/* Recipients Mini List */}
         <div className="space-y-2">
-          <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+          <span className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
             Recipients ({recipients.length})
           </span>
-          <div className="max-h-52 overflow-y-auto rounded-xl border border-gray-200 bg-white divide-y divide-gray-100">
+          <div className="max-h-52 overflow-y-auto rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-gray-100 dark:divide-slate-800">
             {recipients.map((r, i) => (
               <div key={r.id} className="p-3.5 flex justify-between items-center font-mono text-base">
-                <span className="text-gray-800 font-medium">
+                <span className="text-gray-800 dark:text-slate-200 font-medium">
                   {i + 1}. {truncateAddress(r.address, 6)}
                 </span>
-                <span className="text-gray-900 font-bold">
+                <span className="text-gray-900 dark:text-white font-bold">
                   {r.amount} {token.symbol}
                 </span>
               </div>
@@ -76,7 +76,7 @@ export function BroadcastPreviewModal({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-end gap-3 pt-3 border-t border-gray-200">
+        <div className="flex justify-end gap-3 pt-3 border-t border-gray-200 dark:border-slate-800">
           <Button
             type="button"
             variant="ghost"

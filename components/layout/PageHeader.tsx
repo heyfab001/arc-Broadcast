@@ -23,7 +23,7 @@ export function PageHeader({
       )}
     >
       <div className="space-y-1.5">
-        <h1 className="text-[30px] sm:text-[36px] font-semibold tracking-tight text-gray-900 dark:text-white leading-tight">
+        <h1 className="text-[30px] sm:text-[36px] font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
           {title}
         </h1>
         {subtitle && (

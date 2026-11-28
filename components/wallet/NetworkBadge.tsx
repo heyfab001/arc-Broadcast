@@ -26,15 +26,15 @@ export function NetworkBadge() {
       <>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-[15px] font-semibold transition-colors"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[15px] font-semibold transition-colors"
         >
           {isSwitching ? (
-            <RefreshCw className="w-4 h-4 text-amber-600 animate-spin shrink-0" />
+            <RefreshCw className="w-4 h-4 text-amber-600 dark:text-amber-400 animate-spin shrink-0" />
           ) : (
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           )}
           <span>{isSwitching ? "Switching..." : "Switch to Arc Testnet"}</span>
-          <ChevronDown className="w-4 h-4 text-amber-700" />
+          <ChevronDown className="w-4 h-4 text-amber-700 dark:text-amber-400" />
         </button>
 
         <Modal
@@ -45,12 +45,12 @@ export function NetworkBadge() {
           maxWidth="sm"
         >
           <div className="space-y-4 pt-1">
-            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50 text-[15px] space-y-2">
-              <div className="flex items-center gap-2 text-amber-900 font-semibold">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+            <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/40 text-[15px] space-y-2">
+              <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-semibold">
+                <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>Connected to unsupported chain</span>
               </div>
-              <p className="text-sm text-amber-800">
+              <p className="text-sm text-amber-800 dark:text-amber-300">
                 Current wallet chain ID: <span className="font-mono font-semibold">{actualChainId ?? "Unknown"}</span>.
                 Arc Broadcast requires Arc Testnet (<span className="font-mono font-semibold">5042002</span>).
               </p>

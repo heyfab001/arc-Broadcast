@@ -49,8 +49,8 @@ export function Tabs<T extends string = string>({
                 className={cn(
                   "px-2 py-0.5 rounded text-xs font-mono font-medium",
                   isActive
-                    ? "bg-blue-50 text-blue-700"
-                    : "bg-gray-200/70 text-gray-600"
+                    ? "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300"
+                    : "bg-gray-200/70 dark:bg-slate-700/60 text-gray-600 dark:text-slate-400"
                 )}
               >
                 {tab.count}

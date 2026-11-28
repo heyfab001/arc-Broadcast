@@ -56,20 +56,20 @@ export function TokenSelector({
                 className={cn(
                   "w-full flex items-center justify-between p-3.5 rounded-xl border text-left transition-colors",
                   isSelected
-                    ? "bg-blue-50 border-blue-200 text-blue-900"
-                    : "bg-white border-gray-200 hover:bg-gray-50 text-gray-800"
+                    ? "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-300"
+                    : "bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200"
                 )}
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900 text-base">{token.symbol}</span>
+                    <span className="font-semibold text-gray-900 dark:text-white text-base">{token.symbol}</span>
                     {token.isNative && (
-                      <span className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-mono font-medium">
+                      <span className="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-400 font-mono font-medium">
                         Gas
                       </span>
                     )}
                   </div>
-                  <span className="text-sm text-gray-500">{token.name}</span>
+                  <span className="text-sm text-gray-500 dark:text-slate-400">{token.name}</span>
                 </div>
 
                 {isSelected && <Check className="w-5 h-5 text-blue-600" />}

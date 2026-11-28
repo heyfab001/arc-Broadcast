@@ -60,16 +60,16 @@ export function SecretPayCreatedModal({
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="absolute top-5 right-5 p-1 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+            className="absolute top-5 right-5 p-1 text-gray-400 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-200 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="space-y-1.5">
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900">
+            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">
               Payment ready
             </h3>
-            <p className="text-base text-gray-600 leading-relaxed">
+            <p className="text-base text-gray-600 dark:text-slate-400 leading-relaxed">
               Share this link with the recipient.
             </p>
           </div>
@@ -81,7 +81,7 @@ export function SecretPayCreatedModal({
                 type="text"
                 readOnly
                 value={claim.claimUrl}
-                className="w-full h-12 bg-gray-50 border border-gray-300 rounded-lg px-3.5 text-base text-gray-900 font-mono select-all outline-none font-medium"
+                className="w-full h-12 bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-3.5 text-base text-gray-900 dark:text-white font-mono select-all outline-none font-medium"
               />
               <Button
                 type="button"
@@ -97,22 +97,22 @@ export function SecretPayCreatedModal({
           </div>
 
           {/* Details */}
-          <div className="space-y-3 text-base bg-gray-50 p-4 rounded-xl border border-gray-200 text-gray-700">
+          <div className="space-y-3 text-base bg-gray-50 dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-slate-300">
             <div className="flex justify-between">
-              <span className="text-gray-500 font-medium">Amount</span>
-              <span className="font-mono font-bold text-gray-900">{claim.amount} USDC</span>
+              <span className="text-gray-500 dark:text-slate-400 font-medium">Amount</span>
+              <span className="font-mono font-bold text-gray-900 dark:text-white">{claim.amount} USDC</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500 font-medium">Expires in</span>
-              <span className="font-semibold text-gray-900">{claim.expiryDays} {claim.expiryDays === 1 ? "day" : "days"}</span>
+              <span className="text-gray-500 dark:text-slate-400 font-medium">Expires in</span>
+              <span className="font-semibold text-gray-900 dark:text-white">{claim.expiryDays} {claim.expiryDays === 1 ? "day" : "days"}</span>
             </div>
-            <div className="flex justify-between pt-2.5 border-t border-gray-200">
-              <span className="text-gray-500 font-medium">Transaction</span>
+            <div className="flex justify-between pt-2.5 border-t border-gray-200 dark:border-slate-800">
+              <span className="text-gray-500 dark:text-slate-400 font-medium">Transaction</span>
               <a
                 href={txUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-blue-600 hover:underline flex items-center gap-1.5 font-semibold text-sm"
+                className="font-mono text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5 font-semibold text-sm"
               >
                 <span>{claim.depositTxHash.slice(0, 6)}...{claim.depositTxHash.slice(-4)}</span>
                 <ExternalLink className="w-3.5 h-3.5" />

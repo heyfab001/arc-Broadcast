@@ -102,12 +102,12 @@ export function TransactionSummary({
 
         {/* Validation Errors Notice */}
         {validation.errors.length > 0 && (
-          <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 space-y-1.5">
-            <div className="flex items-center gap-2 text-base text-amber-900 font-semibold">
-              <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+          <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 space-y-1.5">
+            <div className="flex items-center gap-2 text-base text-amber-900 dark:text-amber-200 font-semibold">
+              <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
               <span>Please review:</span>
             </div>
-            <ul className="list-disc list-inside space-y-1 text-sm text-amber-900 pl-1 font-medium">
+            <ul className="list-disc list-inside space-y-1 text-sm text-amber-900 dark:text-amber-300/90 pl-1 font-medium">
               {validation.errors.map((err, i) => (
                 <li key={i}>{err}</li>
               ))}
