@@ -165,6 +165,10 @@ export function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
   // Find any other detected connectors not in presets
   const otherConnectors = connectors.filter((c) => {
+    // Avoid showing duplicate generic "Injected" if any preset wallet is already detected
+    if (c.id === "injected" && presetItems.some((p) => p.isInstalled)) {
+      return false;
+    }
     return !WALLET_PRESETS.some(
       (p) => p.matchPattern.test(c.name) || p.matchPattern.test(c.id)
     );

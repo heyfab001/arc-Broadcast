@@ -3,6 +3,7 @@ import { arcTestnetChain } from "./chains";
 
 export const wagmiConfig = createConfig({
   chains: [arcTestnetChain],
+  multiInjectedProviderDiscovery: true,
   connectors: [
     injected({
       shimDisconnect: true,
