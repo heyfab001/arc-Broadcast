@@ -93,10 +93,10 @@ export function SecretPayForm({
           {/* Amount & Token */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-base">
-              <label className="font-semibold text-gray-900">Amount</label>
-              <span className="text-gray-500 font-medium">
+              <label className="font-semibold text-gray-900 dark:text-white">Amount</label>
+              <span className="text-gray-500 dark:text-slate-400 font-medium">
                 Balance:{" "}
-                <span className="font-mono text-gray-900 font-semibold">
+                <span className="font-mono text-gray-900 dark:text-white font-semibold">
                   {isConnected ? `${balanceUSDC} ${selectedToken.symbol}` : "Not connected"}
                 </span>
               </span>
@@ -119,12 +119,12 @@ export function SecretPayForm({
                 />
               </div>
             </div>
-            {error && <p className="text-sm text-red-600 font-medium">{error}</p>}
+            {error && <p className="text-sm text-red-600 dark:text-red-400 font-medium">{error}</p>}
           </div>
 
           {/* Expiry */}
           <div className="space-y-2.5">
-            <label className="block text-base font-semibold text-gray-900">
+            <label className="block text-base font-semibold text-gray-900 dark:text-white">
               Expiry
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -139,8 +139,8 @@ export function SecretPayForm({
                     className={cn(
                       "h-12 px-3 rounded-lg border text-base font-semibold transition-colors text-center shadow-2xs",
                       isSelected
-                        ? "bg-blue-50 text-blue-700 border-blue-600 font-semibold"
-                        : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 font-medium",
+                        ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-600 font-semibold"
+                        : "bg-white dark:bg-slate-800 border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 hover:border-gray-400 dark:hover:border-slate-600 font-medium",
                       isProcessing && "opacity-50 cursor-not-allowed"
                     )}
                   >
@@ -153,7 +153,7 @@ export function SecretPayForm({
 
           {/* Message */}
           <div className="space-y-2.5">
-            <label className="block text-base font-semibold text-gray-900">
+            <label className="block text-base font-semibold text-gray-900 dark:text-white">
               Message (optional)
             </label>
             <input
@@ -163,7 +163,7 @@ export function SecretPayForm({
               disabled={isProcessing}
               placeholder="Add a note (optional)"
               maxLength={120}
-              className="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 text-base font-medium text-gray-900 placeholder:text-base placeholder:text-gray-400 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-2xs disabled:opacity-50 disabled:bg-gray-50"
+              className="w-full h-12 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 text-base font-medium text-gray-900 dark:text-white placeholder:text-base placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-2xs disabled:opacity-50 disabled:bg-gray-50 dark:disabled:bg-slate-800"
             />
           </div>
 

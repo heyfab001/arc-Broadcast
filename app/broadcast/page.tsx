@@ -117,7 +117,7 @@ export default function BroadcastPage() {
           <GlassCard variant="default" className="p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-base font-semibold text-gray-900 block mb-1.5">
+                <label className="text-base font-semibold text-gray-900 dark:text-white block mb-1.5">
                   Token
                 </label>
                 <TokenSelector
@@ -127,8 +127,8 @@ export default function BroadcastPage() {
               </div>
 
               <div className="text-right">
-                <span className="text-gray-500 block text-sm font-medium">Available balance</span>
-                <span className="font-mono font-semibold text-gray-900 text-base mt-0.5 block">
+                <span className="text-gray-500 dark:text-slate-400 block text-sm font-medium">Available balance</span>
+                <span className="font-mono font-semibold text-gray-900 dark:text-white text-base mt-0.5 block">
                   {!isConnected ? "Not connected" : `${balanceUSDC} USDC`}
                 </span>
               </div>

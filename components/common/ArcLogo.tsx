@@ -30,7 +30,7 @@ export function ArcLogo({
     <div
       className={cn(
         currentSize.box,
-        "rounded-lg bg-white border border-gray-200 shadow-2xs flex items-center justify-center overflow-hidden shrink-0",
+        "rounded-lg bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-2xs flex items-center justify-center overflow-hidden shrink-0",
         className
       )}
     >
@@ -53,11 +53,11 @@ export function ArcLogo({
     <div className="flex items-center gap-3">
       {logoIcon}
       <div>
-        <span className={cn("text-gray-900 tracking-tight block leading-tight", currentSize.text)}>
+        <span className={cn("text-gray-900 dark:text-white tracking-tight block leading-tight", currentSize.text)}>
           Arc Broadcast
         </span>
         {subtitle && (
-          <span className="text-sm text-gray-500 block leading-tight mt-0.5 font-normal">
+          <span className="text-sm text-gray-500 dark:text-slate-400 block leading-tight mt-0.5 font-normal">
             {subtitle}
           </span>
         )}

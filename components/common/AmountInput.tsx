@@ -53,11 +53,11 @@ export function AmountInput({
           disabled={disabled}
           placeholder={placeholder}
           className={cn(
-            "w-full h-12 bg-white border rounded-lg pl-4 pr-24 text-base font-mono font-medium text-gray-900 placeholder:text-base placeholder:text-gray-400 shadow-2xs transition-colors outline-none",
+            "w-full h-12 bg-white dark:bg-slate-900 border rounded-lg pl-4 pr-24 text-base font-mono font-medium text-gray-900 dark:text-white placeholder:text-base placeholder:text-gray-400 dark:placeholder:text-slate-500 shadow-2xs transition-colors outline-none",
             displayError
-              ? "border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-              : "border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600",
-            disabled && "opacity-50 cursor-not-allowed bg-gray-50"
+              ? "border-red-400 dark:border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+              : "border-gray-300 dark:border-slate-700 focus:border-blue-600 focus:ring-1 focus:ring-blue-600",
+            disabled && "opacity-50 cursor-not-allowed bg-gray-50 dark:bg-slate-800"
           )}
         />
         <div className="absolute right-3 flex items-center gap-2">
@@ -66,12 +66,12 @@ export function AmountInput({
               type="button"
               onClick={handleMax}
               disabled={disabled}
-              className="px-2.5 py-1 text-xs font-semibold rounded bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors disabled:opacity-50"
+              className="px-2.5 py-1 text-xs font-semibold rounded bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 transition-colors disabled:opacity-50"
             >
               Max
             </button>
           )}
-          <span className="text-base font-semibold text-gray-700 pr-1">{symbol}</span>
+          <span className="text-base font-semibold text-gray-700 dark:text-slate-300 pr-1">{symbol}</span>
         </div>
       </div>
       {displayError && <p className="text-sm text-red-600 pl-0.5 font-medium">{displayError}</p>}

@@ -60,11 +60,11 @@ export function TransactionSummary({
   return (
     <>
       <GlassCard variant="default" className="space-y-5 p-6">
-        <div className="pb-4 border-b border-gray-200">
-          <h3 className="text-xl font-semibold text-gray-900">
+        <div className="pb-4 border-b border-gray-200 dark:border-slate-800">
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
             Payment summary
           </h3>
-          <span className="text-[15px] text-gray-500 mt-0.5 block font-medium">
+          <span className="text-[15px] text-gray-500 dark:text-slate-400 mt-0.5 block font-medium">
             Review recipients and total
           </span>
         </div>
@@ -72,29 +72,29 @@ export function TransactionSummary({
         {/* Breakdown List */}
         <div className="space-y-3.5 text-base">
           <div className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Recipients</span>
-            <span className="font-mono font-semibold text-gray-900">
+            <span className="text-gray-700 dark:text-slate-300 font-medium">Recipients</span>
+            <span className="font-mono font-semibold text-gray-900 dark:text-white">
               {validation.recipientCount} {validation.recipientCount === 1 ? "recipient" : "recipients"}
             </span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Network</span>
-            <span className="text-gray-900 font-semibold">
+            <span className="text-gray-700 dark:text-slate-300 font-medium">Network</span>
+            <span className="text-gray-900 dark:text-white font-semibold">
               {ARC_TESTNET.name}
             </span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-gray-700 font-medium">Estimated fee</span>
-            <span className="text-gray-500 text-[15px]">
+            <span className="text-gray-700 dark:text-slate-300 font-medium">Estimated fee</span>
+            <span className="text-gray-500 dark:text-slate-400 text-[15px]">
               Calculated in wallet
             </span>
           </div>
 
-          <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
-            <span className="text-lg font-bold text-gray-900">Total</span>
-            <span className="text-2xl font-bold text-gray-900 font-mono">
+          <div className="pt-4 border-t border-gray-200 dark:border-slate-800 flex items-center justify-between">
+            <span className="text-lg font-bold text-gray-900 dark:text-white">Total</span>
+            <span className="text-2xl font-bold text-gray-900 dark:text-white font-mono">
               {formatAmount(validation.totalAmount)} {token.symbol}
             </span>
           </div>

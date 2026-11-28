@@ -52,42 +52,42 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Section 1: Network */}
         <GlassCard variant="default" className="p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200">
-            <Globe className="w-5 h-5 text-blue-600" />
-            <h3 className="text-lg font-semibold text-gray-900">Network</h3>
+          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200 dark:border-slate-800">
+            <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Network</h3>
           </div>
 
-          <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3.5 text-base">
+          <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3.5 text-base">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-gray-900 flex items-center gap-2">
+              <span className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 {ARC_TESTNET.name}
               </span>
-              <span className="text-sm font-mono text-gray-700 bg-white border border-gray-200 px-2 py-0.5 rounded shadow-2xs font-semibold">
+              <span className="text-sm font-mono text-gray-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-2 py-0.5 rounded shadow-2xs font-semibold">
                 Chain {ARC_TESTNET.id}
               </span>
             </div>
 
-            <div className="space-y-2.5 text-gray-700 font-mono text-sm">
-              <div className="flex justify-between py-1 border-b border-gray-200/70">
-                <span className="text-gray-500 font-sans font-medium">RPC</span>
+            <div className="space-y-2.5 text-gray-700 dark:text-slate-300 font-mono text-sm">
+              <div className="flex justify-between py-1 border-b border-gray-200/70 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-sans font-medium">RPC</span>
                 <span className="truncate max-w-[200px]" title={ARC_TESTNET.rpcUrl}>
                   {ARC_TESTNET.rpcUrl}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-200/70">
-                <span className="text-gray-500 font-sans font-medium">USDC</span>
+              <div className="flex justify-between py-1 border-b border-gray-200/70 dark:border-slate-800">
+                <span className="text-gray-500 dark:text-slate-400 font-sans font-medium">USDC</span>
                 <span className="truncate max-w-[200px]" title={ARC_TESTNET.contracts?.usdcErc20}>
                   {ARC_TESTNET.contracts?.usdcErc20}
                 </span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-gray-500 font-sans font-medium">Explorer</span>
+                <span className="text-gray-500 dark:text-slate-400 font-sans font-medium">Explorer</span>
                 <a
                   href={ARC_TESTNET.explorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline flex items-center gap-1.5 font-sans font-semibold"
+                  className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5 font-sans font-semibold"
                 >
                   <span>ArcScan</span>
                   <ExternalLink className="w-4 h-4" />
@@ -99,45 +99,45 @@ export default function SettingsPage() {
 
         {/* Section 2: Wallet */}
         <GlassCard variant="default" className="p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200">
-            <Wallet className="w-5 h-5 text-blue-600" />
-            <h3 className="text-lg font-semibold text-gray-900">Wallet</h3>
+          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200 dark:border-slate-800">
+            <Wallet className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Wallet</h3>
           </div>
 
-          <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3.5 text-base">
+          <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3.5 text-base">
             <div className="flex items-center justify-between">
-              <span className="text-gray-500 font-medium">Status</span>
+              <span className="text-gray-500 dark:text-slate-400 font-medium">Status</span>
               <span className="font-semibold">
                 {isConnected ? (
                   isWrongNetwork ? (
-                    <span className="text-amber-800 flex items-center gap-1.5">
-                      <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    <span className="text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                       Wrong network
                     </span>
                   ) : (
-                    <span className="text-emerald-700 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       Connected
                     </span>
                   )
                 ) : (
-                  <span className="text-gray-500">Disconnected</span>
+                  <span className="text-gray-500 dark:text-slate-500">Disconnected</span>
                 )}
               </span>
             </div>
 
             {isConnected && address ? (
-              <div className="space-y-2.5 pt-2 border-t border-gray-200/70">
+              <div className="space-y-2.5 pt-2 border-t border-gray-200/70 dark:border-slate-800">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500 font-medium">Address</span>
-                  <span className="font-mono text-gray-900 text-sm font-semibold truncate max-w-[200px]">
+                  <span className="text-gray-500 dark:text-slate-400 font-medium">Address</span>
+                  <span className="font-mono text-gray-900 dark:text-slate-100 text-sm font-semibold truncate max-w-[200px]">
                     {address}
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500 font-medium">Balance</span>
-                  <span className="font-mono font-bold text-gray-900">
+                  <span className="text-gray-500 dark:text-slate-400 font-medium">Balance</span>
+                  <span className="font-mono font-bold text-gray-900 dark:text-white">
                     {isBalanceError ? "Unable to load" : `${balanceUSDC} USDC`}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export default function SettingsPage() {
                 </div>
               </div>
             ) : (
-              <p className="text-base text-gray-500">
+              <p className="text-base text-gray-500 dark:text-slate-400">
                 Connect your wallet to view details.
               </p>
             )}
@@ -174,26 +174,26 @@ export default function SettingsPage() {
 
         {/* Section 3: Security */}
         <GlassCard variant="default" className="p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200">
-            <Shield className="w-5 h-5 text-blue-600" />
-            <h3 className="text-lg font-semibold text-gray-900">Security</h3>
+          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200 dark:border-slate-800">
+            <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Security</h3>
           </div>
 
           <div className="space-y-3.5 text-base">
-            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-1">
-              <span className="text-gray-900 font-semibold block text-base">Client-side generation</span>
-              <p className="text-gray-600 text-[15px] leading-relaxed">
+            <div className="p-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-1">
+              <span className="text-gray-900 dark:text-white font-semibold block text-base">Client-side generation</span>
+              <p className="text-gray-600 dark:text-slate-400 text-[15px] leading-relaxed">
                 Claim secrets are generated in your browser and never sent to a server.
               </p>
             </div>
 
-            <div className="flex items-center justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-900 font-semibold text-base">Address validation</span>
+            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-slate-800">
+              <span className="text-gray-900 dark:text-white font-semibold text-base">Address validation</span>
               <button
                 type="button"
                 onClick={() => setAutoValidateAddresses(!autoValidateAddresses)}
                 className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                  autoValidateAddresses ? "bg-blue-600" : "bg-gray-300"
+                  autoValidateAddresses ? "bg-blue-600" : "bg-gray-300 dark:bg-slate-700"
                 }`}
               >
                 <div
@@ -208,22 +208,22 @@ export default function SettingsPage() {
 
         {/* Section 4: Preferences */}
         <GlassCard variant="default" className="p-6 space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200">
-            <Sliders className="w-5 h-5 text-blue-600" />
-            <h3 className="text-lg font-semibold text-gray-900">Preferences</h3>
+          <div className="flex items-center gap-2.5 pb-3 border-b border-gray-200 dark:border-slate-800">
+            <Sliders className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Preferences</h3>
           </div>
 
           <div className="space-y-3.5 text-base">
-            <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-slate-800">
               <div>
-                <span className="text-gray-900 font-semibold block text-base">Notifications</span>
-                <span className="text-gray-500 text-sm">Show toast alerts</span>
+                <span className="text-gray-900 dark:text-white font-semibold block text-base">Notifications</span>
+                <span className="text-gray-500 dark:text-slate-400 text-sm">Show toast alerts</span>
               </div>
               <button
                 type="button"
                 onClick={() => setNotifyOnClaim(!notifyOnClaim)}
                 className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                  notifyOnClaim ? "bg-blue-600" : "bg-gray-300"
+                  notifyOnClaim ? "bg-blue-600" : "bg-gray-300 dark:bg-slate-700"
                 }`}
               >
                 <div
@@ -234,16 +234,16 @@ export default function SettingsPage() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <div className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-slate-800">
               <div>
-                <span className="text-gray-900 font-semibold block text-base">Diagnostics</span>
-                <span className="text-gray-500 text-sm">Show contract addresses</span>
+                <span className="text-gray-900 dark:text-white font-semibold block text-base">Diagnostics</span>
+                <span className="text-gray-500 dark:text-slate-400 text-sm">Show contract addresses</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowDiagnostics(!showDiagnostics)}
                 className={`w-11 h-6 rounded-full transition-colors p-0.5 ${
-                  showDiagnostics ? "bg-blue-600" : "bg-gray-300"
+                  showDiagnostics ? "bg-blue-600" : "bg-gray-300 dark:bg-slate-700"
                 }`}
               >
                 <div
@@ -271,15 +271,15 @@ export default function SettingsPage() {
       {/* Diagnostics Panel */}
       {showDiagnostics && (
         <GlassCard variant="default" className="p-6 space-y-3.5 text-base font-mono">
-          <h3 className="text-base font-semibold text-gray-900 font-sans">Contract diagnostics</h3>
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white font-sans">Contract diagnostics</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200">
-              <span className="text-gray-500 font-sans text-xs font-semibold block">USDC Address</span>
-              <span className="text-gray-900 truncate block text-sm font-semibold">{CONTRACTS.arcTestnet.usdc}</span>
+            <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800">
+              <span className="text-gray-500 dark:text-slate-400 font-sans text-xs font-semibold block">USDC Address</span>
+              <span className="text-gray-900 dark:text-white truncate block text-sm font-semibold">{CONTRACTS.arcTestnet.usdc}</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200">
-              <span className="text-gray-500 font-sans text-xs font-semibold block">Batch Payment Contract</span>
-              <span className="text-gray-900 truncate block text-sm font-semibold">{CONTRACTS.arcTestnet.batchPayment}</span>
+            <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800">
+              <span className="text-gray-500 dark:text-slate-400 font-sans text-xs font-semibold block">Batch Payment Contract</span>
+              <span className="text-gray-900 dark:text-white truncate block text-sm font-semibold">{CONTRACTS.arcTestnet.batchPayment}</span>
             </div>
           </div>
         </GlassCard>

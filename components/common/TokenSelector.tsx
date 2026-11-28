@@ -27,8 +27,8 @@ export function TokenSelector({
         disabled={disabled}
         onClick={() => setIsOpen(true)}
         className={cn(
-          "flex items-center gap-2.5 px-4 h-12 rounded-lg bg-white border border-gray-300 hover:border-gray-400 text-gray-900 shadow-2xs transition-colors text-base font-semibold",
-          disabled && "opacity-50 cursor-not-allowed bg-gray-50"
+          "flex items-center gap-2.5 px-4 h-12 rounded-lg bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-900 dark:text-white shadow-2xs transition-colors text-base font-semibold",
+          disabled && "opacity-50 cursor-not-allowed bg-gray-50 dark:bg-slate-900"
         )}
       >
         <span>{selectedToken.symbol}</span>
